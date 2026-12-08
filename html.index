@@ -1,0 +1,426 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Surprise For You ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: #09030a;
+    color: white;
+    font-family: Georgia, serif;
+}
+
+/* Opening Screen */
+
+#opening {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    background: radial-gradient(circle, #351020, #09030a);
+    z-index: 10;
+    transition: 1s;
+}
+
+#opening h1 {
+    font-size: 35px;
+    color: #ffb6c9;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px #ff1744;
+}
+
+#opening p {
+    margin-bottom: 30px;
+    font-size: 18px;
+    color: pink;
+}
+
+button {
+    padding: 15px 30px;
+    border: 2px solid pink;
+    border-radius: 30px;
+    background: #e60046;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff1744;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: #ff1744;
+}
+
+/* Main Screen */
+
+#main {
+    display: none;
+    height: 100vh;
+    width: 100%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #381020, #09030a);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.heading {
+    color: #ffb6c9;
+    font-size: 32px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 15px red;
+}
+
+/* Rose Scene */
+
+.scene {
+    width: 300px;
+    height: 340px;
+    perspective: 1000px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: movement 5s ease-in-out infinite alternate;
+}
+
+.rose {
+    position: relative;
+    width: 200px;
+    height: 300px;
+    transform-style: preserve-3d;
+    animation: rotation 9s linear infinite;
+}
+
+/* Petals */
+
+.petal {
+    position: absolute;
+    width: 75px;
+    height: 100px;
+    top: 35px;
+    left: 62px;
+    border-radius: 50% 50% 45% 45%;
+    background: linear-gradient(135deg, #ff9bad, #ed003b 55%, #690018);
+    box-shadow: inset -8px -8px 15px #570015,
+                0 0 12px #ff1744;
+    transform-origin: bottom center;
+}
+
+.p1 { transform: rotate(0deg) translateZ(15px); }
+.p2 { transform: rotate(60deg) translateZ(10px); }
+.p3 { transform: rotate(120deg) translateZ(10px); }
+.p4 { transform: rotate(180deg) translateZ(15px); }
+.p5 { transform: rotate(240deg) translateZ(10px); }
+.p6 { transform: rotate(300deg) translateZ(10px); }
+
+.p7 {
+    transform: rotate(30deg) scale(.7) translateZ(30px);
+}
+
+.p8 {
+    transform: rotate(150deg) scale(.7) translateZ(30px);
+}
+
+.p9 {
+    transform: rotate(270deg) scale(.7) translateZ(30px);
+}
+
+.center {
+    position: absolute;
+    width: 55px;
+    height: 65px;
+    top: 50px;
+    left: 72px;
+    background: radial-gradient(circle, #ff758d, #8c001d);
+    border-radius: 50%;
+    box-shadow: 0 0 20px #ff1744;
+    transform: translateZ(40px);
+    z-index: 5;
+}
+
+/* Stem */
+
+.stem {
+    position: absolute;
+    width: 9px;
+    height: 190px;
+    top: 130px;
+    left: 96px;
+    border-radius: 10px;
+    background: linear-gradient(to right, #164d20, #68c76b, #164d20);
+}
+
+/* Leaves */
+
+.leaf {
+    position: absolute;
+    width: 65px;
+    height: 32px;
+    border-radius: 100% 0 100% 0;
+    background: linear-gradient(135deg, #83e887, #145b25);
+}
+
+.left {
+    top: 220px;
+    left: 35px;
+    transform: rotate(15deg);
+}
+
+.right {
+    top: 260px;
+    left: 100px;
+    transform: rotate(190deg);
+}
+
+/* Rose Animations */
+
+@keyframes movement {
+    from { transform: translateX(120px); }
+    to { transform: translateX(-120px); }
+}
+
+@keyframes rotation {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(360deg); }
+}
+
+/* Love Message */
+
+.love {
+    margin-top: 5px;
+    padding: 10px;
+    animation: glowing 2s infinite alternate;
+}
+
+.love h2 {
+    color: #ff9db5;
+    margin-bottom: 12px;
+    font-size: 27px;
+}
+
+.love p {
+    color: #ffe0e8;
+    line-height: 1.7;
+    font-size: 17px;
+}
+
+@keyframes glowing {
+    from { text-shadow: 0 0 5px pink; }
+    to { text-shadow: 0 0 20px red; }
+}
+
+/* Hearts */
+
+.heart {
+    position: absolute;
+    bottom: -30px;
+    color: #ff4d79;
+    animation: floating 7s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes floating {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Love Letter */
+
+#letter {
+    display: none;
+    margin-top: 12px;
+}
+
+#letter button {
+    font-size: 14px;
+    padding: 10px 20px;
+}
+
+#letterText {
+    display: none;
+    max-width: 340px;
+    margin: 15px auto;
+    padding: 15px;
+    color: #ffe0e8;
+    background: rgba(255,255,255,.08);
+    border: 1px solid pink;
+    border-radius: 15px;
+    line-height: 1.6;
+}
+
+@media(max-width: 500px) {
+    .heading { font-size: 25px; }
+    .scene { transform: scale(.85); }
+    .love h2 { font-size: 23px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Opening Screen -->
+
+<div id="opening">
+
+    <h1>Someone Has A Surprise For You ❤️</h1>
+
+    <p>There is something special waiting for you...</p>
+
+    <button onclick="openSurprise()">
+        Open Your Surprise 🌹
+    </button>
+
+</div>
+
+<!-- Main Screen -->
+
+<div id="main">
+
+    <h1 class="heading">A Rose For My Love ❤️</h1>
+
+    <div class="scene">
+
+        <div class="rose">
+
+            <div class="petal p1"></div>
+            <div class="petal p2"></div>
+            <div class="petal p3"></div>
+            <div class="petal p4"></div>
+            <div class="petal p5"></div>
+            <div class="petal p6"></div>
+            <div class="petal p7"></div>
+            <div class="petal p8"></div>
+            <div class="petal p9"></div>
+
+            <div class="center"></div>
+
+            <div class="stem"></div>
+
+            <div class="leaf left"></div>
+            <div class="leaf right"></div>
+
+        </div>
+
+    </div>
+
+    <div class="love">
+
+        <h2>For My Beautiful Girl 💗</h2>
+
+        <p>
+            Just like this rose,<br>
+            You make my world beautiful.<br>
+            Every moment with you is special. ❤️
+        </p>
+
+    </div>
+
+    <div id="letter">
+
+        <button onclick="showLetter()">
+            Read My Heart 💌
+        </button>
+
+        <div id="letterText">
+
+            My Love ❤️,<br><br>
+
+            If I could give you one thing in life,
+            I would give you the ability to see
+            yourself through my eyes.<br><br>
+
+            Only then would you realize how
+            special you are to me.<br><br>
+
+            You are my favourite person,
+            my happiness, and my beautiful reason to smile.<br><br>
+
+            I Love You So Much! 🌹❤️
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function openSurprise() {
+
+    document.getElementById("opening").style.opacity = "0";
+
+    setTimeout(() => {
+
+        document.getElementById("opening").style.display = "none";
+
+        document.getElementById("main").style.display = "flex";
+
+        document.getElementById("letter").style.display = "block";
+
+    }, 1000);
+
+}
+
+// Show love letter
+
+function showLetter() {
+
+    const letter = document.getElementById("letterText");
+
+    letter.style.display =
+        letter.style.display === "block" ? "none" : "block";
+
+}
+
+// Floating hearts
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = "♥";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+    heart.style.animationDuration =
+        (4 + Math.random() * 5) + "s";
+
+    document.getElementById("main").appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
+
+}
+
+setInterval(createHeart, 400);
+
+</script>
+
+</body>
+</html>
